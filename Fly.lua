@@ -9,15 +9,15 @@ game:GetService("UserInputService").InputBegan:Connect(function(v)
  if BodyV then
   BodyV:Destroy()
   Root.BodyGyro:Destroy()
-  Root.CFrame = CFrame.lookAt(Root.Position, Root.Position + Root.CFrame.LookVector * Vector3.new(1,0,1))
-  return end
+  Root.CFrame = CFrame.lookAlong(Root.Position, Root.CFrame.LookVector * Vector3.new(1,0,1))
+  return
+ end
  BodyV = Instance.new("BodyVelocity", Root)
  BodyV.MaxForce = Vector3.one * math.huge
  local BodyG = Instance.new("BodyGyro", Root)
  BodyG.MaxTorque = Vector3.one * math.huge
  BodyG.CFrame = Root.CFrame
  while BodyV:IsDescendantOf(workspace) do task.wait()
-  Root.Velocity = Vector3.zero
   Root.AssemblyLinearVelocity = Vector3.zero
   Root.AssemblyAngularVelocity = Vector3.zero
   BodyG.CFrame = workspace.CurrentCamera.CFrame
