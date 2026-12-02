@@ -6,9 +6,7 @@ game:GetService("UserInputService").InputBegan:Connect(function(v)
  local Root = Char:FindFirstChild("HumanoidRootPart") if not Root then return end
  local BodyV = Root:FindFirstChild("BodyVelocity")
  Char.Humanoid.PlatformStand = not BodyV
- if BodyV then
-  BodyV:Destroy()
-  Root.BodyGyro:Destroy()
+ if BodyV then BodyV:Destroy() Root.BodyGyro:Destroy()
   Root.CFrame = CFrame.lookAlong(Root.Position, Root.CFrame.LookVector * Vector3.new(1,0,1))
   return
  end
